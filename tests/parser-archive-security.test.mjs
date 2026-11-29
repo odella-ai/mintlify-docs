@@ -38,6 +38,18 @@ test('actual TOML, image, regex and ZIP parsers retain valid-input behavior', as
   assert.equal(zip.strFromU8(zip.unzipSync(zip.zipSync({ 'ok.txt': zip.strToU8('safe') }))['ok.txt']), 'safe');
 });
 
+test('actual FTP parser ignores inherited MLSD fact names without crashing or corrupting valid entries', async () => {
+  const ftp = await installed('basic-ftp', '6.');
+  for (const fact of ['__proto__', 'constructor', 'toString']) {
+    const listing = `type=file;size=123;modify=20261129000000;${fact}=ignored; safe.txt`;
+    const files = ftp.parseList(listing);
+    assert.equal(files.length, 1);
+    assert.equal(files[0].name, 'safe.txt');
+    assert.equal(files[0].size, 123);
+    assert.equal(files[0].isFile, true);
+  }
+});
+
 function markSymlink(archive, filename) {
   const bytes = Buffer.from(archive);
   for (let offset = 0; offset < bytes.length - 46; offset++) {

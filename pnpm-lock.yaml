@@ -24,7 +24,7 @@ overrides:
   image-size: ^2.0.4
   re2js: ^2.8.7
   follow-redirects: ^1.16.2
-  basic-ftp: ^6.2.1
+  basic-ftp: ^6.2.4
   http-cache-semantics: ^4.3.0
   katex: ^0.18.2
   source-map-js: ^1.2.2
@@ -1240,8 +1240,8 @@ packages:
     resolution: {integrity: sha512-lGe34o6EHj9y3Kts9R4ZYs/Gr+6N7MCaMlIFA3F1R2O5/m7K06AxfSeO5530PEERE6/WyEg3lsuyw4GHlPZHog==}
     engines: {node: ^4.5.0 || >= 5.9}
 
-  basic-ftp@6.2.2:
-    resolution: {integrity: sha512-LIkJcf/F6bTTfvE3k2YcTxrJsLKKVXiEpHZYkQP6JoqTb7khng7c13ckRTDQbqRh5IkehVH3F00sSlAa2F6DwA==}
+  basic-ftp@6.2.6:
+    resolution: {integrity: sha512-0EjZCaodOz6yiokv2JA1VyKGNdGxULZ+GGlPgG9tm4d+T/bHtX1hUch8CumDneBfpIbiSdn7TaCGwpM+gwsOlw==}
     engines: {node: '>=10.0.0'}
 
   better-opn@3.0.2:
@@ -5560,7 +5560,7 @@ snapshots:
 
   base64id@2.0.0: {}
 
-  basic-ftp@6.2.2:
+  basic-ftp@6.2.6:
     optional: true
 
   better-opn@3.0.2:
@@ -6497,7 +6497,7 @@ snapshots:
 
   get-uri@6.0.5:
     dependencies:
-      basic-ftp: 6.2.2
+      basic-ftp: 6.2.6
       data-uri-to-buffer: 6.0.2
       debug: 4.4.3
     transitivePeerDependencies:
