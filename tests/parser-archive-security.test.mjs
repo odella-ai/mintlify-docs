@@ -25,6 +25,25 @@ for (const [minor, floor] of [['7', 5], ['8', 3]]) {
   });
 }
 
+test('patched tar and cross-spawn preserve archive extraction and literal process arguments', async () => {
+  const tar = await installed('tar', '8.');
+  const spawn = await installed('cross-spawn', '7.1.');
+  const work = await mkdtemp(join(tmpdir(), 'mint-tar-security-'));
+  try {
+    const source = join(work, 'source'), destination = join(work, 'destination');
+    await mkdir(source); await mkdir(destination);
+    await writeFile(join(source, 'safe.txt'), 'safe archive payload');
+    const archive = join(work, 'safe.tar');
+    await tar.c({ cwd: source, file: archive }, ['safe.txt']);
+    await tar.x({ cwd: destination, file: archive });
+    assert.equal(await readFile(join(destination, 'safe.txt'), 'utf8'), 'safe archive payload');
+    const literal = 'literal; $(not-a-command) "quoted"';
+    const child = spawn.sync(process.execPath, ['-e', 'process.stdout.write(process.argv[1])', literal], { encoding: 'utf8', shell: false });
+    assert.equal(child.status, 0);
+    assert.equal(child.stdout, literal);
+  } finally { await rm(work, { recursive: true, force: true }); }
+});
+
 test('actual TOML, image, regex and ZIP parsers retain valid-input behavior', async () => {
   const toml = await installed('smol-toml', '1.9.');
   assert.equal(toml.parse('[service]\nport = 8080').service.port, 8080);
