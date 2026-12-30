@@ -17,6 +17,14 @@ async function installed(name, prefix) {
   return module.default ?? module;
 }
 
+test('css-select retains its DOM guards with patched domutils 4', async () => {
+  assert.match(lock, /^  domutils@4\.1\.2:$/m);
+  const { parseDocument } = await installed('htmlparser2', '');
+  const { selectAll } = await installed('css-select', '5.');
+  const doc = parseDocument('<main><p class="note">safe</p><p>other</p></main>');
+  assert.equal(selectAll('main > .note', doc).length, 1);
+});
+
 for (const [minor, floor] of [['7', 5], ['8', 3]]) {
   test(`fflate 0.${minor} retains its compatible patched minor`, () => {
     const versions = [...lock.matchAll(new RegExp(`^  fflate@0\\.${minor}\\.(\\d+):$`, 'gm'))];
